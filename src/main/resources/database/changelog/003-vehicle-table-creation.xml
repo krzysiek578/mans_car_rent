@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.5.xsd">
+    <changeSet id="vehicle-table-creation" author="krzysztof.pilewski (generated)">
+        <createTable tableName="vehicle">
+            <column name="id" type="bigint" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="version" type="bigint"/>
+            <column name="production_year" type="int"/>
+            <column name="make" type="varchar(255)"/>
+            <column name="model" type="varchar(255)"/>
+            <column name="color" type="varchar(255)"/>
+            <column name="engine_size" type="int"/>
+            <column name="doors_count" type="int"/>
+            <column name="seats_count" type="int"/>
+            <column name="type" type="varchar(255)"/>
+            <column name="discriminator" type="varchar(255)"/>
+        </createTable>
+    </changeSet>
+</databaseChangeLog>

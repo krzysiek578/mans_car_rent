@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.5.xsd">
+    <changeSet id="003-create-rent" author="java-geek">
+        <createTable tableName="rent">
+            <column name="id" type="BIGINT" autoIncrement="true">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+
+            <column name="rent_from" type="TIMESTAMP">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="rent_to" type="TIMESTAMP"/>
+
+            <column name="renter_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="vehicle_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+        </createTable>
+
+        <!-- FK: rent -> user -->
+        <addForeignKeyConstraint
+                baseTableName="rent"
+                baseColumnNames="renter_id"
+                referencedTableName="user"
+                referencedColumnNames="id"
+                constraintName="fk_rent_user"/>
+
+        <!-- FK: rent -> vehicle -->
+        <addForeignKeyConstraint
+                baseTableName="rent"
+                baseColumnNames="vehicle_id"
+                referencedTableName="vehicle"
+                referencedColumnNames="id"
+                constraintName="fk_rent_vehicle"/>
+
+        <!-- Indeksy -->
+        <createIndex tableName="rent" indexName="idx_rent_renter">
+            <column name="renter_id"/>
+        </createIndex>
+
+        <createIndex tableName="rent" indexName="idx_rent_vehicle">
+            <column name="vehicle_id"/>
+        </createIndex>
+    </changeSet>
+</databaseChangeLog>

@@ -1,0 +1,19 @@
+## Author Krzysztof Pilewski
+
+### POST vehicle create
+POST http://localhost:8080/api/v1/rents
+Authorization: Basic admin admin123
+Content-Type: application/json
+
+
+{
+  "from": "2027-06-05T12:00:00",
+  "to": "2028-06-05T12:00:00",
+  "vehicleId": 1,
+  "renterId": 2
+}
+
+
+### DELETE rent
+DELETE http://localhost:8080/api/v1/rents/1
+Authorization: Basic admin admin123

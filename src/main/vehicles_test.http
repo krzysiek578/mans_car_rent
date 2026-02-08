@@ -1,0 +1,49 @@
+## Author Karol Sochaj
+
+### POST car create
+POST http://localhost:8080/api/v1/vehicles
+Authorization: Basic admin admin123
+Content-Type: application/json
+
+{
+  "doorsCount": 5,
+  "seatsCount": 5,
+  "productionYear": 2020,
+  "make": "audi",
+  "model": "q5",
+  "color": "blue",
+  "engineSize": 5000,
+  "vehicleType": "car"
+}
+
+### POST motorcycle create
+POST http://localhost:8080/api/v1/vehicles
+Authorization: Basic admin admin123
+Content-Type: application/json
+
+{
+"productionYear": 2020,
+"make": "bmw",
+"model": "q5",
+"color": "blue",
+"engineSize": 5000,
+"type": "SPORT",
+"vehicleType": "motorcycle"
+}
+
+
+### GET all vehicles
+GET http://localhost:8080/api/v1/vehicles?vehicleType=car
+Authorization: Basic admin admin123
+Content-Type: application/json
+
+
+### GET specific data for vehicle
+GET http://localhost:8080/api/v1/vehicles/1
+Authorization: Basic admin admin123
+
+
+### DELETA vehicle
+DELETE http://localhost:8080/api/v1/vehicles/2
+Authorization: Basic admin admin123
+Content-Type: application/json

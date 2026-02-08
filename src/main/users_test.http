@@ -1,0 +1,43 @@
+## Author Karol Sochaj
+
+### POST user create
+POST http://localhost:8080/api/v1/users
+Authorization: Basic admin admin123
+Content-Type: application/json
+
+{
+  "name": "karol",
+  "password": "password"
+}
+
+### POST user create
+POST http://localhost:8080/api/v1/users
+Authorization: Basic karol password
+Content-Type: application/json
+
+{
+  "name": "karol",
+  "password": "password"
+}
+
+
+### POST find all users
+GET http://localhost:8080/api/v1/users
+#Authorization: Basic admin admin123
+Authorization: Basic karol password
+
+
+### POST update grant
+PUT http://localhost:8080/api/v1/users/2/grants
+Authorization: Basic admin admin123
+Content-Type: application/json
+
+{
+  "grants": ["USER"]
+}
+
+
+### DELETA user
+DELETE http://localhost:8080/api/v1/users/2
+Authorization: Basic admin admin123
+Content-Type: application/json

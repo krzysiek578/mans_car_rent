@@ -1,0 +1,39 @@
+version: "3.9"
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: car_rent
+      MYSQL_USER: sa
+      MYSQL_PASSWORD: password
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
+      interval: 2s
+      timeout: 2s
+      retries: 5
+    networks:
+      - car_rent
+
+  car_rent_app:
+    container_name: car-rent-app
+    build: .
+    ports:
+      - "8080:8080"
+
+    environment:
+      DATABASE_URL: jdbc:mysql://mysql:3306/car_rent
+
+    depends_on:
+      mysql:
+        condition: service_healthy
+    networks:
+      - car_rent
+
+
+networks:
+  car_rent:
